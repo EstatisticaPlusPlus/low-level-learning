@@ -1547,7 +1547,7 @@
   <span class="md-ellipsis">
     
   
-    Fortran
+    Conceitos Básicos
   
 
     
@@ -1560,6 +1560,88 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Conceitos Básicos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Conceitos%20B%C3%A1sicos/Linguagens%20de%20Programa%C3%A7%C3%A3o/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linguagens de Programação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fortran
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1612,10 +1694,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
@@ -1633,8 +1715,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2150,10 +2232,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -2171,8 +2253,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2376,6 +2458,240 @@ em <code>$(includedir)/trig/</code>.</p>
 </span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
 </span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>AM_CPPFLAGS = -I$(top_srcdir)/include
 </span></code></pre></div>
+<p>Aqui está a mudança do capítulo:</p>
+<ul>
+<li><code>lib_LIBRARIES = libtrig.a</code>: declara uma biblioteca
+  estática chamada <code>libtrig.a</code>, instalada em <code>$(libdir)</code>. O
+  prefixo <code>lib</code> segue a mesma lógica do <code>bin</code> visto antes: é
+  o diretório de instalação.</li>
+<li><code>libtrig_a_SOURCES</code>: o nome da variável, deriva do nome
+  da biblioteca trocando <code>.</code> por <code>_</code>. Como a biblioteca se
+  chama <code>libtrig.a</code>, a variável é <code>libtrig_a_SOURCES</code>.</li>
+<li><code>if HAVE_SIN … else … endif</code> e o mesmo para <code>HAVE_COS</code>:
+  iguais ao capítulo anterior, agora aplicados a uma
+  biblioteca em vez de a um programa. As condicionais
+  escolhem qual implementação entra em <code>libtrig.a</code>.</li>
+<li><code>AM_CPPFLAGS = -I$(top_srcdir)/include</code>: acrescenta o
+  diretório <code>include/</code> do projeto ao caminho de busca por
+  headers, para que os <code>.c</code> possam <code>#include "trig.h"</code>.
+  <code>$(top_srcdir)</code> é o diretório raiz do projeto. O prefixo
+  <code>AM_</code> significa “vale para todos os alvos deste
+  <code>Makefile</code>”; o equivalente por alvo seria
+  <code>libtrig_a_CPPFLAGS</code>.</li>
+</ul>
+<h2 id="424-demomakefileam">4.2.4. demo/Makefile.am</h2>
+<p>Agora, o <code>Makefile</code> que servirá para compilar o programa
+que consumirá a biblioteca criada.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ cat demo/Makefile.am
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>bin_PROGRAMS = trig-demo
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>trig_demo_SOURCES = main.c
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>trig_demo_LDADD = $(top_builddir)/src/libtrig.a
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>trig_demo_CPPFLAGS = -I$(top_srcdir)/include
+</span></code></pre></div>
+<ul>
+<li><code>bin_PROGRAMS = trig-demo</code>: o nome do programa é
+  <code>trig-demo</code>, com hífen.</li>
+<li><code>trig_demo_SOURCES = main.c</code>: só o <code>main.c</code>, as funções
+  trig vêm da biblioteca.</li>
+<li><code>trig_demo_LDADD = $(top_builddir)/src/libtrig.a</code>: linka
+  contra <code>libtrig.a</code>. <code>$(top_builddir)</code> é o diretório de
+  build do projeto (onde o <code>configure</code> foi executado).</li>
+<li><code>trig_demo_CPPFLAGS = -I$(top_srcdir)/include</code>: mesmo papel
+  do <code>AM_CPPFLAGS</code> do <code>src/</code>, para que <code>main.c</code> ache
+  <code>trig.h</code>. Aqui usamos a versão por alvo porque <code>demo</code>
+  só tem um alvo.</li>
+</ul>
+<h2 id="425-includetrigh">4.2.5. include/trig.h</h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$ cat include/trig.h
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>#ifndef TRIG_H
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>#define TRIG_H
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>#ifdef __cplusplus
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>extern &quot;C&quot; {
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>#endif
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>double trig_sin(double t);
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>double trig_cos(double t);
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>const char *trig_sin_impl();
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>const char *trig_cos_impl();
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>#ifdef __cplusplus
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>}
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>#endif
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>#endif // !TRIG_H
+</span></code></pre></div>
+<p>O header público. Os blocos <code>extern "C"</code> fazem a interface
+ser consumível por código C++ sem <em>name mangling</em>. De resto,
+a implementação é exatamente igual a anterior.</p>
+<h2 id="426-demomainc">4.2.6. demo/main.c</h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$ cat demo/main.c
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>#include &quot;trig.h&quot;
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>#include &lt;stdio.h&gt;
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>int main(int argc, char *argv[]) {
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    double angles[] = {0, 3.14159 / 4, 3.14159 / 2, 3.14159};
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    printf(&quot;Using %s\n&quot;, trig_sin_impl());
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    printf(&quot;Using %s\n&quot;, trig_cos_impl());
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    for (int i = 0; i &lt; sizeof(angles) / sizeof(*angles); i++) {
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        printf(&quot;sin(%f) = %f\t&quot;, angles[i], trig_sin(angles[i]));
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        printf(&quot;cos(%f) = %f\n&quot;, angles[i], trig_cos(angles[i]));
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    }
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    return 0;
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>}
+</span></code></pre></div>
+<p>A mesma lógica do capítulo anterior, mas agora chamando
+<code>trig_*</code> e sem <code>config.h</code>. O programa não precisa saber se
+a biblioteca foi construída com <code>HAVE_SIN</code>/<code>HAVE_COS</code>, só a
+biblioteca se importa com isso.</p>
+<h2 id="427-srcsin_systemc-cos_systemc-sin_approxc-cos_approxc">4.2.7. src/sin_system.c, cos_system.c, sin_approx.c, cos_approx.c</h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ cat src/sin_system.c
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>#include &quot;trig.h&quot;
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>#include &lt;math.h&gt;
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>const char *trig_sin_impl() { return &quot;system sin&quot;; }
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>double trig_sin(double t) { return sin(t); }
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$ cat src/cos_system.c
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>#include &lt;math.h&gt;
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>#include &quot;trig.h&quot;
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>const char *trig_cos_impl() { return &quot;system cos&quot;; }
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>double trig_cos(double t) { return cos(t); }
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$ cat src/sin_approx.c
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>#include &quot;trig.h&quot;
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>const char *trig_sin_impl() { return &quot;approximation sin&quot;; }
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>double trig_sin(double t) { return t - ((t * t * t) / 6); }
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$ cat src/cos_approx.c
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>#include &quot;trig.h&quot;
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>const char *trig_cos_impl() { return &quot;approximation cos&quot;; }
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>double trig_cos(double t) { return 1 - ((t * t) / 2); }
+</span></code></pre></div>
+<p>Em geral, as funções estão iguais a do capítulo anterior,
+diferença é o prefixo <code>trig_sin</code> em vez de <code>sin_func</code>,
+<code>trig_sin_impl</code> em vez de <code>sin_impl_name</code>. As condicionais
+do <code>src/Makefile.am</code> decidem quais entram em <code>libtrig.a</code>.</p>
+<h1 id="43-compilacao">4.3. Compilação</h1>
+<p>O fluxo é o mesmo: <code>autoreconf -fi</code>, <code>./configure</code>, <code>make</code>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$ autoreconf -fi
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>configure.ac:7: installing &#39;./compile&#39;
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>configure.ac:5: installing &#39;./install-sh&#39;
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>configure.ac:5: installing &#39;./missing&#39;
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>demo/Makefile.am: installing &#39;./depcomp&#39;
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>$ ./configure
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>checking for a BSD-compatible install... /usr/bin/install -c
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>checking whether sleep supports fractional seconds... yes
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>checking filesystem timestamp resolution... 0.01
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>checking whether build environment is sane... yes
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>checking for a race-free mkdir -p... /usr/bin/mkdir -p
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>checking for gawk... gawk
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>checking whether make sets $(MAKE)... yes
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>checking whether make supports nested variables... yes
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>checking xargs -n works... yes
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>checking whether UID &#39;1000&#39; is supported by ustar format... yes
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>checking whether GID &#39;1000&#39; is supported by ustar format... yes
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>checking how to create a ustar tar archive... gnutar
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>checking for gcc... gcc
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>checking whether the C compiler works... yes
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>checking for C compiler default output file name... a.out
+</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>checking for suffix of executables...
+</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>checking whether we are cross compiling... no
+</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a>checking for suffix of object files... o
+</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a>checking whether the compiler supports GNU C... yes
+</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a>checking whether gcc accepts -g... yes
+</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a>checking for gcc option to enable C23 features... none needed
+</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a>checking whether gcc understands -c and -o together... yes
+</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a>checking whether make supports the include directive... yes (GNU style)
+</span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a>checking dependency style of gcc... gcc3
+</span><span id="__span-11-31"><a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a>checking for ar... ar
+</span><span id="__span-11-32"><a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a>checking for ranlib... ranlib
+</span><span id="__span-11-33"><a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a>checking for library containing sin... -lm
+</span><span id="__span-11-34"><a id="__codelineno-11-34" name="__codelineno-11-34" href="#__codelineno-11-34"></a>checking for library containing cos... none required
+</span><span id="__span-11-35"><a id="__codelineno-11-35" name="__codelineno-11-35" href="#__codelineno-11-35"></a>checking for sin... yes
+</span><span id="__span-11-36"><a id="__codelineno-11-36" name="__codelineno-11-36" href="#__codelineno-11-36"></a>checking for cos... yes
+</span><span id="__span-11-37"><a id="__codelineno-11-37" name="__codelineno-11-37" href="#__codelineno-11-37"></a>checking that generated files are newer than configure... done
+</span><span id="__span-11-38"><a id="__codelineno-11-38" name="__codelineno-11-38" href="#__codelineno-11-38"></a>configure: creating ./config.status
+</span><span id="__span-11-39"><a id="__codelineno-11-39" name="__codelineno-11-39" href="#__codelineno-11-39"></a>config.status: creating Makefile
+</span><span id="__span-11-40"><a id="__codelineno-11-40" name="__codelineno-11-40" href="#__codelineno-11-40"></a>config.status: creating src/Makefile
+</span><span id="__span-11-41"><a id="__codelineno-11-41" name="__codelineno-11-41" href="#__codelineno-11-41"></a>config.status: creating demo/Makefile
+</span><span id="__span-11-42"><a id="__codelineno-11-42" name="__codelineno-11-42" href="#__codelineno-11-42"></a>config.status: creating config.h
+</span><span id="__span-11-43"><a id="__codelineno-11-43" name="__codelineno-11-43" href="#__codelineno-11-43"></a>config.status: executing depfiles commands
+</span><span id="__span-11-44"><a id="__codelineno-11-44" name="__codelineno-11-44" href="#__codelineno-11-44"></a>$ make
+</span><span id="__span-11-45"><a id="__codelineno-11-45" name="__codelineno-11-45" href="#__codelineno-11-45"></a>make  all-recursive
+</span><span id="__span-11-46"><a id="__codelineno-11-46" name="__codelineno-11-46" href="#__codelineno-11-46"></a>make[1]: Entering directory &#39;/home/kdu/sync-dir/pdfs/ufrj/extensao/epp/autotools/automake/04 - Libraries&#39;
+</span><span id="__span-11-47"><a id="__codelineno-11-47" name="__codelineno-11-47" href="#__codelineno-11-47"></a>Making all in src
+</span><span id="__span-11-48"><a id="__codelineno-11-48" name="__codelineno-11-48" href="#__codelineno-11-48"></a>make[2]: Entering directory &#39;/home/kdu/sync-dir/pdfs/ufrj/extensao/epp/autotools/automake/04 - Libraries/src&#39;
+</span><span id="__span-11-49"><a id="__codelineno-11-49" name="__codelineno-11-49" href="#__codelineno-11-49"></a>gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -g -O2 -MT sin_system.o -MD -MP -MF .deps/sin_system.Tpo -c -o sin_system.o sin_system.c
+</span><span id="__span-11-50"><a id="__codelineno-11-50" name="__codelineno-11-50" href="#__codelineno-11-50"></a>mv -f .deps/sin_system.Tpo .deps/sin_system.Po
+</span><span id="__span-11-51"><a id="__codelineno-11-51" name="__codelineno-11-51" href="#__codelineno-11-51"></a>gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -g -O2 -MT cos_system.o -MD -MP -MF .deps/cos_system.Tpo -c -o cos_system.o cos_system.c
+</span><span id="__span-11-52"><a id="__codelineno-11-52" name="__codelineno-11-52" href="#__codelineno-11-52"></a>mv -f .deps/cos_system.Tpo .deps/cos_system.Po
+</span><span id="__span-11-53"><a id="__codelineno-11-53" name="__codelineno-11-53" href="#__codelineno-11-53"></a>rm -f libtrig.a
+</span><span id="__span-11-54"><a id="__codelineno-11-54" name="__codelineno-11-54" href="#__codelineno-11-54"></a>ar cr libtrig.a sin_system.o  cos_system.o
+</span><span id="__span-11-55"><a id="__codelineno-11-55" name="__codelineno-11-55" href="#__codelineno-11-55"></a>ranlib libtrig.a
+</span><span id="__span-11-56"><a id="__codelineno-11-56" name="__codelineno-11-56" href="#__codelineno-11-56"></a>make[2]: Leaving directory &#39;/home/kdu/sync-dir/pdfs/ufrj/extensao/epp/autotools/automake/04 - Libraries/src&#39;
+</span><span id="__span-11-57"><a id="__codelineno-11-57" name="__codelineno-11-57" href="#__codelineno-11-57"></a>Making all in demo
+</span><span id="__span-11-58"><a id="__codelineno-11-58" name="__codelineno-11-58" href="#__codelineno-11-58"></a>make[2]: Entering directory &#39;/home/kdu/sync-dir/pdfs/ufrj/extensao/epp/autotools/automake/04 - Libraries/demo&#39;
+</span><span id="__span-11-59"><a id="__codelineno-11-59" name="__codelineno-11-59" href="#__codelineno-11-59"></a>gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -g -O2 -MT trig_demo-main.o -MD -MP -MF .deps/trig_demo-main.Tpo -c -o trig_demo-main.o `test -f &#39;main.c&#39; || echo &#39;./&#39;`main.c
+</span><span id="__span-11-60"><a id="__codelineno-11-60" name="__codelineno-11-60" href="#__codelineno-11-60"></a>mv -f .deps/trig_demo-main.Tpo .deps/trig_demo-main.Po
+</span><span id="__span-11-61"><a id="__codelineno-11-61" name="__codelineno-11-61" href="#__codelineno-11-61"></a>gcc  -g -O2   -o trig-demo trig_demo-main.o ../src/libtrig.a -lm
+</span><span id="__span-11-62"><a id="__codelineno-11-62" name="__codelineno-11-62" href="#__codelineno-11-62"></a>make[2]: Leaving directory &#39;/home/kdu/sync-dir/pdfs/ufrj/extensao/epp/autotools/automake/04 - Libraries/demo&#39;
+</span><span id="__span-11-63"><a id="__codelineno-11-63" name="__codelineno-11-63" href="#__codelineno-11-63"></a>make[2]: Entering directory &#39;/home/kdu/sync-dir/pdfs/ufrj/extensao/epp/autotools/automake/04 - Libraries&#39;
+</span><span id="__span-11-64"><a id="__codelineno-11-64" name="__codelineno-11-64" href="#__codelineno-11-64"></a>make[2]: Leaving directory &#39;/home/kdu/sync-dir/pdfs/ufrj/extensao/epp/autotools/automake/04 - Libraries&#39;
+</span><span id="__span-11-65"><a id="__codelineno-11-65" name="__codelineno-11-65" href="#__codelineno-11-65"></a>make[1]: Leaving directory &#39;/home/kdu/sync-dir/pdfs/ufrj/extensao/epp/autotools/automake/04 - Libraries&#39;
+</span></code></pre></div>
+<p>O <code>make</code> agora passa por dois subdiretórios, na ordem de
+<code>SUBDIRS</code>.</p>
+<p>Executando:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$ ./demo/trig-demo
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Using system sin
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>Using system cos
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>sin(0.000000) = 0.000000    cos(0.000000) = 1.000000
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>sin(0.785397) = 0.707106    cos(0.785397) = 0.707107
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>sin(1.570795) = 1.000000    cos(1.570795) = 0.000001
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>sin(3.141590) = 0.000003    cos(3.141590) = -1.000000
+</span></code></pre></div>
+<h1 id="44-instalacao">4.4. Instalação</h1>
+<p>Com <code>make install</code>, tipicamente <code>sudo make install</code>, o
+projeto instala:</p>
+<ul>
+<li><code>libtrig.a</code> em <code>$(libdir)</code> — via <code>lib_LIBRARIES</code></li>
+<li><code>trig-demo</code> em <code>$(bindir)</code> — via <code>bin_PROGRAMS</code></li>
+<li><code>trig.h</code> em <code>$(includedir)/trig/</code> — via <code>trigincludedir</code> +
+  <code>triginclude_HEADERS</code></li>
+</ul>
+<p>Outros programas no sistema podem então fazer:</p>
+<p><div class="language-c highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;trig/trig.h&gt;</span>
+</span></code></pre></div>
+e linkar com <code>-ltrig</code>.</p>
+<p>Para desinstalar, <code>make uninstall</code>.</p>
+<p>Caso queira testar a instalação sem poluir o seu sistema,
+basta acrescentar <code>--prefix=</code> na execução do <code>./configure</code>.</p>
+<h1 id="45-testando-o-outro-caminho">4.5. Testando o outro caminho</h1>
+<p>Como no capítulo anterior, dá para forçar o ramo das
+aproximações passando variáveis de cache ao <code>configure</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$ make distclean
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>$ ./configure ac_cv_func_sin=no ac_cv_func_cos=no
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>$ make
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>$ ./demo/trig-demo
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>Using approximation sin
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Using approximation cos
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>sin(0.000000) = 0.000000    cos(0.000000) = 1.000000
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>sin(0.785397) = 0.704652    cos(0.785397) = 0.691575
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>sin(1.570795) = 0.924833    cos(1.570795) = -0.233698
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>sin(3.141590) = -2.026110   cos(3.141590) = -3.934794
+</span></code></pre></div>
+<p>Agora <code>libtrig.a</code> contém <code>sin_approx.o</code> e <code>cos_approx.o</code> em
+vez das versões de sistema, e o <code>trig-demo</code> reflete isso.</p>
 
 
 
